@@ -1,0 +1,49 @@
+artifacts:
+  - id: root-agents
+    canonical_path: AGENTS.md
+    compatible_path: CLAUDE.md
+    export_status: generated
+    directionality: codex-to-claude
+    relation_shape: document-adaptation
+    transform_mode: manual
+    sidecar_required: true
+  - id: codex-config
+    canonical_path: .codex/config.toml
+    compatible_path: .claude/settings.intent.md
+    export_status: generated
+    directionality: codex-to-claude
+    relation_shape: runtime-intent
+    transform_mode: lossy
+    sidecar_required: true
+  - id: agent-registry
+    canonical_path: agents/**/*.toml
+    compatible_path: .claude/agents/**/*.md
+    export_status: generated
+    directionality: codex-to-claude
+    relation_shape: prompt-adaptation
+    transform_mode: manual
+    sidecar_required: true
+  - id: runtime-skills
+    canonical_path: .agents/skills/*/SKILL.md
+    compatible_path: .claude/skills/*/SKILL.md
+    export_status: generated
+    directionality: bidirectional
+    relation_shape: mostly-portable
+    transform_mode: strip-or-add-runtime-frontmatter
+    sidecar_required: false
+  - id: rules
+    canonical_path: .codex/rules/*.md
+    compatible_path: .claude/rules/*.md
+    export_status: generated
+    directionality: codex-to-claude
+    relation_shape: instruction-adaptation
+    transform_mode: manual
+    sidecar_required: true
+  - id: docs
+    canonical_path: .codex/docs/*.md
+    compatible_path: .claude/docs/*.md
+    export_status: generated
+    directionality: bidirectional
+    relation_shape: documentation
+    transform_mode: preserve
+    sidecar_required: false

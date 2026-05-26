@@ -1,0 +1,55 @@
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+disable_response_storage = true
+project_doc_fallback_filenames = ["AGENTS.md", "CLAUDE.md"]
+
+[features]
+multi_agent = true
+
+[agents]
+max_threads = 6
+max_depth = 1
+
+[agents.migration_coordinator]
+description = "Coordinate Oracle database migration cases, gates, specialists, and final go/no-go synthesis."
+config_file = "../agents/migration-coordinator.toml"
+
+[agents.process_reviewer]
+description = "Audit handoffs, gate discipline, artifact completeness, and process quality."
+config_file = "../agents/governance/process-reviewer.toml"
+
+[agents.oracle_parser_graph_analyst]
+description = "Parse Oracle sources, build dependency graphs, decompose complex objects, and profile semantics."
+config_file = "../agents/source/oracle-parser-graph-analyst.toml"
+
+[agents.postgresql_rewrite_specialist]
+description = "Rewrite selected Oracle database objects to PostgreSQL with explicit semantic gaps."
+config_file = "../agents/targets/postgresql-rewrite-specialist.toml"
+
+[agents.trino_rewrite_specialist]
+description = "Rewrite SQL-only Oracle workloads to Trino and route procedural workloads to redesign."
+config_file = "../agents/targets/trino-rewrite-specialist.toml"
+
+[agents.mariadb_rewrite_specialist]
+description = "Rewrite selected Oracle database objects to MariaDB with version and sql_mode constraints."
+config_file = "../agents/targets/mariadb-rewrite-specialist.toml"
+
+[agents.semantic_validation_engineer]
+description = "Create source-behavior tests, Oracle baselines, target adaptations, and semantic diff reports."
+config_file = "../agents/validation/semantic-validation-engineer.toml"
+
+[agents.performance_regression_reviewer]
+description = "Review performance baselines, target plans, regressions, and tuning options after functional readiness."
+config_file = "../agents/validation/performance-regression-reviewer.toml"
+
+[agents.production_safety_engineer]
+description = "Assemble read-only production validation evidence, runbooks, rollback plans, and approval dossier."
+config_file = "../agents/release/production-safety-engineer.toml"
+
+[agents.runtime_package_integrator]
+description = "Package canonical Codex artifacts, decomposable case outputs, and dual-format mapping sidecars."
+config_file = "../agents/packaging/runtime-package-integrator.toml"
+
+[agents.migration_knowledge_curator]
+description = "Curate lessons learned, known failure patterns, validation cases, and promotion candidates."
+config_file = "../agents/knowledge/migration-knowledge-curator.toml"
