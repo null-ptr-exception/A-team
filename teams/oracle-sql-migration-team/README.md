@@ -187,6 +187,8 @@ Optional but strongly recommended:
 
 The team does not require live database access for every case. Access requirements depend on the requested readiness target.
 
+Connection details should be referenced, not embedded. Generated artifacts must not store credentials or full secret-bearing connection strings. Use environment variables, local secret files, or a team-managed config reference outside the committed case artifacts.
+
 `feasibility-only`:
 
 - Oracle source files, DDL, or exported metadata
@@ -221,13 +223,13 @@ readiness_target: functional-ready
 
 source:
   type: oracle
-  connection: oracle://...
+  connection_ref: env:ORACLE_SOURCE_DSN
   baseline: oracle-clone-or-live-read-only
 
 target:
   engine: postgresql
   version: 16
-  connection: postgres://...
+  connection_ref: file:~/.config/oracle-sql-migration-team/connections.yml#billing_pkg_pg_v1.target
   constraints:
     extensions: []
     sql_mode: null
@@ -251,6 +253,14 @@ rollback:
   time_objective: 30m
   model: blue-green
 ```
+
+Suggested reference pattern:
+
+- `env:VAR_NAME` for values supplied by the runtime environment
+- `file:/path/to/config.yml#path.in.file` for local or team-managed config
+- `secret:provider/key` for secret manager lookups when the runtime supports it
+
+The coordinator should resolve these references during intake and pass only the resolved, non-secret metadata needed by downstream agents.
 
 Use the same shape for Trino and MariaDB, but swap target constraints:
 
