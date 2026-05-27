@@ -183,6 +183,81 @@ Optional but strongly recommended:
 - cutover model
 - security/release approver
 
+## Environment Requirements
+
+The team does not require live database access for every case. Access requirements depend on the requested readiness target.
+
+`feasibility-only`:
+
+- Oracle source files, DDL, or exported metadata
+- Optional sample data or execution traces
+- No live DB connection required
+
+`functional-ready`:
+
+- Oracle baseline source: live Oracle DB, approved clone, or equivalent replayable baseline
+- Target DB connection for the selected engine
+- Valid target version information
+- Validation mode such as `staging`, `test-schema`, or `read-only`
+- Any target-specific constraints such as extensions, `sql_mode`, or connector limits
+
+`production-ready`:
+
+- Everything required for `functional-ready`
+- Read-only production-adjacent validation source such as replica, shadow, or sampled compare path
+- DBA approver
+- System owner
+- Rollback owner
+- Rollback time objective
+- Cutover model
+- Approval status for required gates
+- Residual risk threshold or acceptance rule
+
+Recommended case input shape:
+
+```text
+case_id: billing_pkg_pg_v1
+readiness_target: functional-ready
+
+source:
+  type: oracle
+  connection: oracle://...
+  baseline: oracle-clone-or-live-read-only
+
+target:
+  engine: postgresql
+  version: 16
+  connection: postgres://...
+  constraints:
+    extensions: []
+    sql_mode: null
+    connector_limits: null
+
+validation:
+  mode: staging
+  compare_source: target-staging
+  data_source: masked-sample
+
+production_validation:
+  mode: read-only
+  source: prod-replica
+
+approvals:
+  dba: <name or team>
+  system_owner: <name or team>
+
+rollback:
+  owner: <name or team>
+  time_objective: 30m
+  model: blue-green
+```
+
+Use the same shape for Trino and MariaDB, but swap target constraints:
+
+- Trino: connector constraints and SQL-only scope
+- MariaDB: `sql_mode`, version, package support, and associative-array support
+- PostgreSQL: extension policy, `search_path`, transaction behavior, and package redesign assumptions
+
 ## Readiness States
 
 `feasibility-only`:
