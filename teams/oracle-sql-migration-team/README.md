@@ -35,6 +35,89 @@ Out of scope:
 - treating Trino as a stored procedure or package target
 - automatic promotion of single-case lessons into global rules
 
+## Agents
+
+The team is organised as a small dependency graph. The coordinator does not rewrite SQL; it routes work and enforces gates.
+
+| Agent | What it does | Main outputs | Depends on |
+| --- | --- | --- | --- |
+| `migration-coordinator` | Orchestrates intake, readiness classification, handoffs, and final go/no-go synthesis | `cases/{case-id}/coordination/` | `oracle-parser-graph-analyst`, one target rewrite specialist, validation, safety, packaging, knowledge |
+| `process-reviewer` | Audits handoffs, gate order, retry discipline, and artifact completeness | `cases/{case-id}/process-review/` | All prior phase artifacts |
+| `oracle-parser-graph-analyst` | Parses Oracle sources, builds dependency graphs, decomposes complex SQL/packages, profiles Oracle semantics | `cases/{case-id}/analysis/oracle/` | Oracle source inputs |
+| `postgresql-rewrite-specialist` | Rewrites Oracle objects to PostgreSQL with explicit semantic gaps | `cases/{case-id}/targets/postgresql/rewrite/` | Oracle analysis, decomposition plan, PostgreSQL version and extension policy |
+| `trino-rewrite-specialist` | Rewrites SQL-only Oracle workloads to Trino and rejects procedural targets | `cases/{case-id}/targets/trino/rewrite/` | Oracle analysis, decomposition plan, Trino version and connector constraints |
+| `mariadb-rewrite-specialist` | Rewrites Oracle objects to MariaDB with version and `sql_mode` constraints | `cases/{case-id}/targets/mariadb/rewrite/` | Oracle analysis, decomposition plan, MariaDB version and `sql_mode` |
+| `semantic-validation-engineer` | Creates source-behavior tests, Oracle baselines, target adaptations, and semantic diff reports | `cases/{case-id}/validation/semantic/` | Oracle analysis, selected target rewrite |
+| `performance-regression-reviewer` | Reviews baseline, target plan/statistics, and tuning options after functional readiness | `cases/{case-id}/validation/performance/` | Oracle baseline, target execution evidence |
+| `production-safety-engineer` | Assembles read-only production validation evidence, runbook, rollback, and approval dossier | `cases/{case-id}/release/` | Semantic validation, performance review, approval evidence |
+| `runtime-package-integrator` | Packages canonical artifacts and dual-format mapping sidecars | `cases/{case-id}/package/`, `cases/{case-id}/mappings/` | All phase outputs |
+| `migration-knowledge-curator` | Curates lessons learned, failure patterns, validation cases, and promotion candidates | `cases/{case-id}/knowledge/` | Failed attempts, fixes, validation evidence, human decisions |
+
+## Skills
+
+Skills are reusable playbooks that sharpen how agents do their work. They do not replace agents; they constrain or accelerate them.
+
+| Skill | What it is for | Typical users |
+| --- | --- | --- |
+| `migration-case-intake` | Collect case inputs, classify readiness, and apply open-input defaults | `migration-coordinator` |
+| `parser-graph-decomposition` | Parse Oracle sources, build dependency graphs, and split complex SQL or packages into migration units | `oracle-parser-graph-analyst` |
+| `target-feasibility-classification` | Label objects and cases by target feasibility before rewrite begins | `oracle-parser-graph-analyst`, `migration-coordinator` |
+| `source-behavior-testing` | Generate Oracle-baselined tests and compare target behavior against source behavior | `semantic-validation-engineer` |
+| `feedback-checkpoint-resume` | Bound repair loops and resume from the latest affected checkpoint | all agents |
+| `production-readiness-gates` | Check the prerequisites for `functional-ready` and `production-ready` | `migration-coordinator`, `production-safety-engineer` |
+| `production-safety-runbook` | Define read-only production validation, rollback, and go/no-go practices | `production-safety-engineer` |
+| `migration-lessons-curation` | Record repeatable lessons, failure patterns, and promotion candidates | `migration-knowledge-curator` |
+| `dual-format-packaging` | Keep Codex-native canonical output and Claude-compatible export aligned | `runtime-package-integrator` |
+| `target-postgresql-rewrite` | Guide PostgreSQL-specific rewrite decisions and semantic gap handling | `postgresql-rewrite-specialist` |
+| `target-trino-rewrite` | Guide SQL-only Trino rewrite decisions and procedural rejection paths | `trino-rewrite-specialist` |
+| `target-mariadb-rewrite` | Guide MariaDB rewrite decisions, version gating, and Oracle mode constraints | `mariadb-rewrite-specialist` |
+| `performance-regression-review` | Evaluate target plans, statistics, and tuning options after functional readiness | `performance-regression-reviewer` |
+| `process-review` | Review workflow quality, handoffs, and artifact completeness | `process-reviewer` |
+
+## Dependency Graph
+
+The main handoff path is:
+
+```text
+migration-coordinator
+  -> oracle-parser-graph-analyst
+  -> one target rewrite specialist
+  -> semantic-validation-engineer
+  -> performance-regression-reviewer
+  -> production-safety-engineer
+  -> runtime-package-integrator
+  -> migration-knowledge-curator
+```
+
+Supporting dependencies:
+
+```text
+oracle-parser-graph-analyst
+  -> parser-graph-decomposition
+  -> target-feasibility-classification
+
+semantic-validation-engineer
+  -> source-behavior-testing
+  -> feedback-checkpoint-resume
+
+production-safety-engineer
+  -> production-safety-runbook
+  -> production-readiness-gates
+
+runtime-package-integrator
+  -> dual-format-packaging
+
+migration-knowledge-curator
+  -> migration-lessons-curation
+```
+
+Process oversight is cross-cutting:
+
+```text
+process-reviewer
+  -> reviews gate order, retry discipline, checkpoint integrity, and artifact completeness
+```
+
 ## Start With Codex
 
 Use this folder as the project root or copy the package contents into a target project root.
