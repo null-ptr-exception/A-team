@@ -1,0 +1,116 @@
+spec_version: 1
+team: tech-blog-writer-team
+requested_format: dual-format
+canonical_format: codex-native
+supported_directions:
+  - codex_to_claude
+  - claude_to_codex
+canonical_roots:
+  codex_authored:
+    - "AGENTS.md"
+    - ".codex"
+    - "agents"
+  codex_runtime:
+    - ".agents"
+  claude_compat:
+    - "CLAUDE.md"
+    - ".claude"
+default_policies:
+  ambiguity: fail
+  lossy_transform: require_sidecar_or_mapping_note
+  canonical_source: codex
+artifacts:
+  - id: root-runtime-doc
+    kind: project_doc
+    source:
+      runtime: codex
+      path: "AGENTS.md"
+      canonical: true
+    targets:
+      - runtime: claude
+        path: "CLAUDE.md"
+        canonical: false
+    relation: "1:1"
+    transform_mode: adapted
+    lossy: false
+  - id: codex-runtime-config
+    kind: runtime_config
+    source:
+      runtime: codex
+      path: ".codex/config.toml"
+      canonical: true
+    targets:
+      - runtime: claude
+        path: ".claude/settings.intent.md"
+        canonical: false
+    relation: "1:partial"
+    transform_mode: sidecar
+    validation:
+      - "Every config_file resolves from .codex/ to ../agents/..."
+      - "features.multi_agent is true"
+    lossy: true
+    sidecar:
+      path: ".claude/settings.intent.md"
+      carries:
+        - "multi-agent registry intent"
+        - "model defaults"
+        - "path-resolution notes"
+  - id: agent-registry
+    kind: agent_config_bundle
+    source:
+      runtime: codex
+      path: "agents/**/*.toml"
+      canonical: true
+    targets:
+      - runtime: claude
+        path: ".claude/agents/**/*.md"
+        canonical: false
+    relation: "many:many"
+    transform_mode: adapted
+    validation:
+      - "developer_instructions must be non-empty"
+      - "Claude export must retain role boundaries and file ownership"
+    lossy: true
+  - id: runtime-skills
+    kind: skill_bundle
+    source:
+      runtime: codex
+      path: ".agents/skills/*/SKILL.md"
+      canonical: true
+    targets:
+      - runtime: claude
+        path: ".claude/skills/*/SKILL.md"
+        canonical: false
+    relation: "mostly-1:1"
+    transform_mode: preserve_with_frontmatter_review
+    validation:
+      - "Codex-native skill copies under .codex/skills and .agents/skills must match"
+    lossy: false
+  - id: rules
+    kind: rule_bundle
+    source:
+      runtime: codex
+      path: ".codex/rules/*.md"
+      canonical: true
+    targets:
+      - runtime: claude
+        path: ".claude/rules/*.md"
+        canonical: false
+    relation: "mostly-1:1"
+    transform_mode: preserve_with_runtime_term_review
+    validation:
+      - "Route control, scorecard, output ownership, and fallback rules remain enforceable"
+    lossy: false
+  - id: mapping-docs
+    kind: documentation
+    source:
+      runtime: codex
+      path: ".codex/docs/*"
+      canonical: true
+    targets:
+      - runtime: claude
+        path: ".claude/docs/*"
+        canonical: false
+    relation: "1:1"
+    transform_mode: preserve
+    lossy: false

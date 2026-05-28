@@ -1,0 +1,43 @@
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+disable_response_storage = true
+project_doc_fallback_filenames = ["AGENTS.md", "CLAUDE.md"]
+
+[features]
+multi_agent = true
+
+[agents]
+max_threads = 6
+max_depth = 1
+
+[agents.workflow_coordinator]
+description = "Coordinate route selection, specialist delegation, quality gates, revisions, packaging, and final status."
+config_file = "../agents/workflow-coordinator.toml"
+
+[agents.brief_strategist]
+description = "Normalize ideas, briefs, or draft context into an AWS-like technical blog brief."
+config_file = "../agents/intake/brief-strategist.toml"
+
+[agents.technical_writer]
+description = "Draft or revise Markdown technical blog articles from briefs and verdicts."
+config_file = "../agents/writing/technical-writer.toml"
+
+[agents.technical_reviewer]
+description = "Review technical correctness, architecture reasoning, tradeoffs, implementation guidance, and level fit."
+config_file = "../agents/review/technical-reviewer.toml"
+
+[agents.editorial_audience_reviewer]
+description = "Review clarity, pedagogy, structure, tone, audience fit, and restrained PR alignment."
+config_file = "../agents/review/editorial-audience-reviewer.toml"
+
+[agents.quality_judge]
+description = "Aggregate scorecards into one pass/revise verdict with owner-tagged next actions."
+config_file = "../agents/quality/quality-judge.toml"
+
+[agents.publication_packager]
+description = "Package approved articles and produce publication metadata, Gamma prompt/import text, deck content, and PPTX artifacts."
+config_file = "../agents/packaging/publication-packager.toml"
+
+[agents.process_reviewer]
+description = "Audit route adherence, handoff quality, coordination efficiency, and process quality."
+config_file = "../agents/governance/process-reviewer.toml"

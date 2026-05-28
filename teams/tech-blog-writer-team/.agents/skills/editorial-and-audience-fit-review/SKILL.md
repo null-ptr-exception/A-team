@@ -1,0 +1,52 @@
+---
+name: Editorial And Audience Fit Review
+description: Review clarity, pedagogy, structure, tone, audience fit, and restrained PR alignment.
+---
+
+# Editorial And Audience Fit Review
+
+## Description
+
+Use this skill when evaluating whether the article is clear, useful, scan-friendly, and aligned with developer education or product engineering goals.
+
+## Users
+
+- Editorial & Audience Reviewer
+
+## Core Knowledge
+
+Review these dimensions:
+
+- structure and narrative flow
+- title and headings
+- reader usefulness
+- prerequisite clarity
+- level fit from a pedagogy perspective
+- tone and terminology
+- product or PR overreach
+
+## Application Guide
+
+1. Review the frozen draft against the brief.
+2. Check whether the article teaches the intended reader effectively.
+3. Flag vague, promotional, or unsupported phrasing.
+4. Keep technical correctness claims out of scope unless they affect clarity.
+5. Provide revision instructions that the writer can apply directly.
+6. Emit the shared scorecard schema.
+
+## Quality Checkpoints
+
+- [ ] Feedback is about clarity, audience, structure, or tone.
+- [ ] PR alignment does not override technical usefulness.
+- [ ] Level fit is evaluated from reader experience.
+- [ ] Blocking issues are publish-stopping editorial issues.
+
+## Example
+
+### Input
+
+`A draft opens with product claims before explaining the engineering problem.`
+
+### Output
+
+Editorial blocker or suggestion, depending on severity, asking the writer to lead with the practitioner problem and move product context later.
