@@ -108,6 +108,17 @@ Recommended combinations:
 
 The team keeps Publication Packager as the owner of Gamma prompt/import text, deck content, and `.pptx` output paths.
 
+### Output Planner
+
+| Goal | Route | Typical Outputs |
+| --- | --- | --- |
+| Draft a new article | `from_idea` | normalized brief, article draft, review loop, publication package |
+| Draft from a known brief | `from_brief` | article draft, review loop, publication package |
+| Repair or extend a draft | `from_draft` | revision pass, review loop, publication package |
+| Get feedback only | `review_only` | scorecards and a Quality Judge verdict |
+| Turn an article into slides | `presentation_only` | Gamma prompt/import text, deck content, `.pptx` when available |
+| Publish and reuse the same content | `from_draft` or `presentation_only` | publication package plus one or more presentation outputs |
+
 ## Agents
 
 | Agent | What It Does | Use It When |
@@ -131,6 +142,21 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 - Use `quality-judge` when multiple scorecards need to become one verdict.
 - Use `publication-packager` when you need publication metadata, Gamma prompt text, deck content, or `.pptx`.
 - Use `process-reviewer` when you want a retrospective on how the run was coordinated.
+
+### Idea Interview Shape
+
+When `from_idea` starts, the Brief Strategist should work through the idea in this order:
+
+1. target reader
+2. reader problem
+3. article promise
+4. audience level
+5. prerequisites
+6. angle
+7. evidence needs
+8. output targets
+
+That interview is there to stop the team from drafting before the direction is clear.
 
 ## Skills
 
@@ -159,6 +185,16 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 - `verdict-aggregation-and-revision-routing`: use this when you need one final verdict.
 - `publication-package-and-presentation-adaptation`: use this when building publication or presentation derivatives.
 - `process-retrospective-audit`: use this when auditing how the run went.
+
+### Skill / Agent Matchups
+
+- `from_idea`: `brief-strategy-and-outline` plus `route-control-and-handoffs`
+- drafting: `technical-drafting-and-revision`
+- correctness review: `technical-correctness-review`
+- editorial review: `editorial-and-audience-fit-review`
+- final verdict: `verdict-aggregation-and-revision-routing`
+- publication or slides: `publication-package-and-presentation-adaptation`
+- process audit: `process-retrospective-audit`
 
 ## Dual-Format Notes
 
@@ -214,3 +250,10 @@ Outputs: publication package, Gamma prompt, deck content, `.pptx` when available
 - Need feedback only: use `review_only`
 - Need slides or `.pptx`: use `presentation_only`
 - Need process feedback: inspect `process-reviewer`
+
+## FAQ
+
+- Do I need to pick a depth level? No, but the team works better when you do. If you do not, Brief Strategist can infer one and mark it as inferred.
+- Can I use only the slide output? Yes. `presentation_only` can produce Gamma text, deck content, or `.pptx` without running article review.
+- Can I skip technical review and keep editorial review only? Yes, but only if you explicitly narrow the scope; `review_only` defaults to both reviewers.
+- Can the team start from a finished Markdown article? Yes. Use `from_draft` for revision and review, or `presentation_only` if the article is already approved.
