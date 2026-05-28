@@ -66,7 +66,7 @@ If you do not know the level yet, the Brief Strategist can infer it and mark it 
 
 ### Start From An Idea
 
-Use `from_idea` when you have a topic but not a real brief yet. The Brief Strategist should run a short multi-round idea interview before drafting starts. It asks one decision question at a time, recommends an answer when useful, and stops when the article direction is clear enough to brief.
+Use `from_idea` when you have a topic but not a real brief yet. The Brief Strategist should run a staged idea interview before drafting starts. It asks one decision question at a time, recommends an answer when useful, and keeps going until the article direction is clear enough to brief. If earlier context already answers a decision, it should not ask that question again.
 
 ### Start From A Brief
 
@@ -156,7 +156,7 @@ When `from_idea` starts, the Brief Strategist should work through the idea in th
 7. evidence needs
 8. output targets
 
-That interview is there to stop the team from drafting before the direction is clear.
+That interview is there to stop the team from drafting before the direction is clear. It may finish in a few turns if the topic is already well specified, but it should not skip unresolved decisions just to reach the brief faster.
 
 ## Skills
 
@@ -178,7 +178,7 @@ That interview is there to stop the team from drafting before the direction is c
 - `route-control-and-handoffs`: use this to decide the route and keep handoffs explicit.
 - `aws-style-technical-blog-standard`: use this whenever the article should feel like an AWS technical blog.
 - `shared-review-scorecard`: use this for all review and judgment outputs.
-- `brief-strategy-and-outline`: use this when you need to turn a topic into a brief. It includes the multi-round idea interview pattern for `from_idea`.
+- `brief-strategy-and-outline`: use this when you need to turn a topic into a brief. It includes the staged idea interview pattern for `from_idea`.
 - `technical-drafting-and-revision`: use this when writing or revising the article.
 - `technical-correctness-review`: use this when validating technical claims.
 - `editorial-and-audience-fit-review`: use this when checking clarity and audience fit.

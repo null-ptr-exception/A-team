@@ -9,7 +9,7 @@ description: Convert an idea, brief, or draft context into a normalized technica
 
 Use this skill before drafting or when an existing draft lacks clear audience, level, angle, or evidence needs.
 
-For `from_idea`, use a short multi-round interview before writing the brief. The interview should stress-test the idea, resolve dependent decisions one at a time, and converge on a direction before drafting starts.
+For `from_idea`, use a staged interview before writing the brief. The interview should stress-test the idea, resolve dependent decisions one at a time, and converge on a direction before drafting starts. It may span multiple turns, but it should not pretend a decision is resolved if it is still open.
 
 ## Users
 
@@ -61,6 +61,7 @@ Use this guide only when the route is `from_idea` or when the user's brief is to
 4. If a question can be answered by reading existing project context, inspect that context instead of asking.
 5. Stop interviewing when the remaining uncertainty no longer blocks a useful brief.
 6. Summarize the confirmed direction before producing the normalized brief.
+7. Do not compress the interview into a single generic question when multiple unresolved decisions remain.
 
 ## Quality Checkpoints
 
