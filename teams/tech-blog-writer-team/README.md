@@ -49,6 +49,19 @@ If `.pptx` generation fails or is unavailable, Publication Packager returns deck
 4. Let the coordinator route work to the needed agents.
 5. Use the shared scorecard to interpret review output.
 
+### Input Checklist
+
+Provide as much of the following as you already know:
+
+- topic or source draft
+- target reader
+- desired level: `100`, `200`, `300`, or `400`
+- prerequisites if the audience is expected to know something already
+- requested output targets
+- whether the run should start from idea, brief, draft, review, or presentation only
+
+If you do not know the level yet, the Brief Strategist can infer it and mark it as inferred.
+
 ## Common Workflows
 
 ### Start From An Idea
@@ -84,6 +97,15 @@ The output targets are independent. You can request any of these combinations:
 - `.pptx` only
 - publication package plus all presentation outputs
 
+Recommended combinations:
+
+- article only: draft and review, no packaging
+- article plus publication package: when you are ready to publish
+- article plus publication package plus Gamma prompt: when you want a slide-friendly derivative
+- article plus publication package plus deck content: when you need a slide outline or another deck system to consume it
+- article plus publication package plus `.pptx`: when you want a ready-made deck artifact
+- presentation only: when the article is already approved or you only need derivatives
+
 The team keeps Publication Packager as the owner of Gamma prompt/import text, deck content, and `.pptx` output paths.
 
 ## Agents
@@ -98,6 +120,17 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 | `quality-judge` | Merges scorecards into a single verdict and next actions | review output is ready to synthesize |
 | `publication-packager` | Builds publication metadata and presentation derivatives | you want metadata, Gamma text, deck content, or `.pptx` |
 | `process-reviewer` | Audits route adherence, handoffs, and coordination quality | you want a process retrospective |
+
+### Agent Selection Guide
+
+- Use `workflow-coordinator` as the entry point for every run.
+- Use `brief-strategist` when the topic is vague, the angle is unsettled, or you need a normalized brief.
+- Use `technical-writer` when you need a new draft or a revision pass.
+- Use `technical-reviewer` when correctness, architecture, or tradeoffs are the main risk.
+- Use `editorial-audience-reviewer` when clarity, pedagogy, tone, or audience fit is the main risk.
+- Use `quality-judge` when multiple scorecards need to become one verdict.
+- Use `publication-packager` when you need publication metadata, Gamma prompt text, deck content, or `.pptx`.
+- Use `process-reviewer` when you want a retrospective on how the run was coordinated.
 
 ## Skills
 
@@ -114,6 +147,19 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 | `publication-package-and-presentation-adaptation` | Build publication packages and presentation outputs | Publication Packager |
 | `process-retrospective-audit` | Audit route adherence and coordination quality | Process Reviewer |
 
+### Skill Selection Guide
+
+- `route-control-and-handoffs`: use this to decide the route and keep handoffs explicit.
+- `aws-style-technical-blog-standard`: use this whenever the article should feel like an AWS technical blog.
+- `shared-review-scorecard`: use this for all review and judgment outputs.
+- `brief-strategy-and-outline`: use this when you need to turn a topic into a brief.
+- `technical-drafting-and-revision`: use this when writing or revising the article.
+- `technical-correctness-review`: use this when validating technical claims.
+- `editorial-and-audience-fit-review`: use this when checking clarity and audience fit.
+- `verdict-aggregation-and-revision-routing`: use this when you need one final verdict.
+- `publication-package-and-presentation-adaptation`: use this when building publication or presentation derivatives.
+- `process-retrospective-audit`: use this when auditing how the run went.
+
 ## Dual-Format Notes
 
 Codex-native artifacts are canonical. Claude-compatible files exist only as export artifacts. If the team changes, regenerate the Codex-native package first and refresh the compatibility copies afterward.
@@ -124,6 +170,40 @@ Codex-native artifacts are canonical. Claude-compatible files exist only as expo
 - Every article and derivative output must preserve audience level and prerequisites.
 - Publication Packager owns Gamma prompt/import text, deck content, and `.pptx` artifacts or fallback notes.
 - If `.pptx` generation or validation fails, the fallback must be explicit.
+
+## Example Runs
+
+### Example 1: New Blog Post
+
+Input: a topic and a rough audience.
+
+Route: `from_idea`
+
+Outputs: article draft, review scorecards, revision loop, publication package.
+
+### Example 2: Existing Draft, Review Only
+
+Input: a Markdown draft and a request for feedback only.
+
+Route: `review_only`
+
+Outputs: technical scorecard, editorial scorecard, Quality Judge verdict.
+
+### Example 3: Article To Slides
+
+Input: an approved article and a request for a deck.
+
+Route: `presentation_only`
+
+Outputs: Gamma prompt/import text, deck content, `.pptx` when available, fallback note if not.
+
+### Example 4: Publish And Reuse
+
+Input: a finished article plus a request for blog and deck outputs.
+
+Route: `from_draft` or `presentation_only`, depending on whether the article still needs review.
+
+Outputs: publication package, Gamma prompt, deck content, `.pptx` when available.
 
 ## Quick Reference
 
