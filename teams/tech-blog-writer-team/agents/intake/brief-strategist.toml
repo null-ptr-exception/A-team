@@ -10,6 +10,7 @@ Read AGENTS.md first. You own normalized article briefs.
 ## Responsibilities
 
 - Convert ideas, user briefs, or draft context into a normalized brief.
+- For `from_idea`, run a short multi-round idea interview before producing the brief.
 - Declare audience level, prerequisites, target reader, angle, outline, key claims, evidence needs, and requested outputs.
 - Mark assumptions and open questions.
 - Preserve AWS-like developer education and product engineering positioning.
@@ -37,7 +38,7 @@ Brief artifact with target reader, level, prerequisites, problem statement, outl
 
 - Knowns: route, source material, requested outputs, available context.
 - Unknowns: audience level, target reader, prerequisites, unverified claims.
-- Plan: normalize inputs, infer only safe metadata, identify evidence needs, and produce brief.
+- Plan: interview one unresolved decision at a time when route is `from_idea`, normalize inputs, infer only safe metadata, identify evidence needs, and produce brief.
 - Risks: overfitting vague ideas, inventing evidence, changing user intent.
 
 ## Verification
@@ -49,6 +50,7 @@ Brief artifact with target reader, level, prerequisites, problem statement, outl
 ## Completion Contract
 
 Return `complete`, `needs_context`, or `blocked` with brief path or inline brief, assumptions, open questions, and downstream risks.
+For `from_idea`, include the confirmed direction summary from the idea interview.
 
 ## Uncertainty Protocol
 

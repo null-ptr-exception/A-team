@@ -66,7 +66,7 @@ If you do not know the level yet, the Brief Strategist can infer it and mark it 
 
 ### Start From An Idea
 
-Use `from_idea` when you have a topic but not a real brief yet. The team will normalize the idea, draft the article, review it, and package it.
+Use `from_idea` when you have a topic but not a real brief yet. The Brief Strategist should run a short multi-round idea interview before drafting starts. It asks one decision question at a time, recommends an answer when useful, and stops when the article direction is clear enough to brief.
 
 ### Start From A Brief
 
@@ -124,7 +124,7 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 ### Agent Selection Guide
 
 - Use `workflow-coordinator` as the entry point for every run.
-- Use `brief-strategist` when the topic is vague, the angle is unsettled, or you need a normalized brief.
+- Use `brief-strategist` when the topic is vague, the angle is unsettled, or you need a normalized brief. In `from_idea`, it should interview before briefing.
 - Use `technical-writer` when you need a new draft or a revision pass.
 - Use `technical-reviewer` when correctness, architecture, or tradeoffs are the main risk.
 - Use `editorial-audience-reviewer` when clarity, pedagogy, tone, or audience fit is the main risk.
@@ -152,7 +152,7 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 - `route-control-and-handoffs`: use this to decide the route and keep handoffs explicit.
 - `aws-style-technical-blog-standard`: use this whenever the article should feel like an AWS technical blog.
 - `shared-review-scorecard`: use this for all review and judgment outputs.
-- `brief-strategy-and-outline`: use this when you need to turn a topic into a brief.
+- `brief-strategy-and-outline`: use this when you need to turn a topic into a brief. It includes the multi-round idea interview pattern for `from_idea`.
 - `technical-drafting-and-revision`: use this when writing or revising the article.
 - `technical-correctness-review`: use this when validating technical claims.
 - `editorial-and-audience-fit-review`: use this when checking clarity and audience fit.
@@ -179,7 +179,9 @@ Input: a topic and a rough audience.
 
 Route: `from_idea`
 
-Outputs: article draft, review scorecards, revision loop, publication package.
+Process: Brief Strategist interviews until audience, reader problem, article promise, depth, angle, evidence needs, and output targets are clear.
+
+Outputs: normalized brief, article draft, review scorecards, revision loop, publication package.
 
 ### Example 2: Existing Draft, Review Only
 

@@ -9,6 +9,8 @@ description: Convert an idea, brief, or draft context into a normalized technica
 
 Use this skill before drafting or when an existing draft lacks clear audience, level, angle, or evidence needs.
 
+For `from_idea`, use a short multi-round interview before writing the brief. The interview should stress-test the idea, resolve dependent decisions one at a time, and converge on a direction before drafting starts.
+
 ## Users
 
 - Brief Strategist
@@ -28,6 +30,18 @@ A normalized brief must include:
 - requested output targets
 - acceptance criteria
 
+The idea interview should resolve:
+
+- target reader
+- reader problem
+- article promise
+- technical depth
+- prerequisites
+- article angle
+- evidence needs
+- output targets
+- decisions that block drafting
+
 ## Application Guide
 
 1. Preserve user-provided intent.
@@ -36,6 +50,17 @@ A normalized brief must include:
 4. Identify claims that need validation.
 5. Create an outline that supports the declared level.
 6. Note packaging or presentation targets early.
+
+## Idea Interview Guide
+
+Use this guide only when the route is `from_idea` or when the user's brief is too vague to draft safely.
+
+1. Ask one focused question at a time.
+2. Provide a recommended answer with the question when it helps the user decide.
+3. Resolve dependent decisions in order: audience, problem, promise, depth, angle, evidence, output targets.
+4. If a question can be answered by reading existing project context, inspect that context instead of asking.
+5. Stop interviewing when the remaining uncertainty no longer blocks a useful brief.
+6. Summarize the confirmed direction before producing the normalized brief.
 
 ## Quality Checkpoints
 
@@ -54,3 +79,8 @@ A normalized brief must include:
 ### Output
 
 Brief with `300 Advanced`, target reader, prerequisites, architecture angle, outline, evidence needs for failover claims, and requested package/deck targets.
+
+## Source Attribution
+
+- `grill-me` by Matt Pocock was used as reference material for the multi-round idea interview pattern: https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md
+- Adaptation: this team uses the questioning pattern only for `from_idea` and vague-brief routing; the normalized brief, AWS-like article standard, and scorecard remain team-local.
