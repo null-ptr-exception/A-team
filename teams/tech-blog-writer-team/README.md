@@ -34,12 +34,16 @@ It can also generate derivative outputs after the article is approved.
 ## Output Targets
 
 - final Markdown article
+- English Markdown article with `english_article`
 - publication package
+- multilingual publication package
 - Gamma prompt or import text
 - slide-by-slide deck content
 - `.pptx` deck artifact when tooling is available
 
 If `.pptx` generation fails or is unavailable, Publication Packager returns deck content, Gamma prompt/import text, and an explicit fallback note.
+
+When `english_article` is requested, the team creates an approved English Markdown variant before final packaging. Publication Packager then builds language-specific metadata and alternate/canonical relationships.
 
 ## How To Use
 
@@ -58,6 +62,7 @@ Provide as much of the following as you already know:
 - desired level: `100`, `200`, `300`, or `400`
 - prerequisites if the audience is expected to know something already
 - requested output targets
+- requested languages, if you want localized article output such as English
 - whether the run should start from idea, brief, draft, review, or presentation only
 
 If you do not know the level yet, the Brief Strategist can infer it and mark it as inferred.
@@ -92,6 +97,7 @@ The output targets are independent. You can request any of these combinations:
 - publication package plus Gamma prompt
 - publication package plus deck content
 - publication package plus `.pptx`
+- English article plus multilingual publication package
 - Gamma prompt only
 - deck content only
 - `.pptx` only
@@ -104,9 +110,10 @@ Recommended combinations:
 - article plus publication package plus Gamma prompt: when you want a slide-friendly derivative
 - article plus publication package plus deck content: when you need a slide outline or another deck system to consume it
 - article plus publication package plus `.pptx`: when you want a ready-made deck artifact
+- article plus English article plus multilingual package: when you want a source article and an English publishing variant
 - presentation only: when the article is already approved or you only need derivatives
 
-The team keeps Publication Packager as the owner of Gamma prompt/import text, deck content, and `.pptx` output paths.
+The team keeps Technical Writer as the owner of article text, including English localization. Publication Packager owns Gamma prompt/import text, deck content, `.pptx` output paths, and publication metadata for each approved language variant.
 
 ### Output Planner
 
@@ -118,6 +125,7 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 | Get feedback only | `review_only` | scorecards and a Quality Judge verdict |
 | Turn an article into slides | `presentation_only` | Gamma prompt/import text, deck content, `.pptx` when available |
 | Publish and reuse the same content | `from_draft` or `presentation_only` | publication package plus one or more presentation outputs |
+| Publish an English variant | `from_idea`, `from_brief`, or `from_draft` | approved source article, `article.en.md`, multilingual publication package |
 
 ## Agents
 
@@ -126,10 +134,11 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 | `workflow-coordinator` | Selects route, dispatches specialists, freezes review inputs, and synthesizes final status | always active |
 | `brief-strategist` | Normalizes ideas, briefs, and draft context into a house brief | you need framing, scope, angle, or evidence needs |
 | `technical-writer` | Drafts or revises the Markdown article | you need article text or a revision pass |
+| `technical-writer` localization mode | Produces an English Markdown article from the approved source article | you request `english_article` |
 | `technical-reviewer` | Reviews correctness, architecture, tradeoffs, and implementation guidance | you need technical validation |
 | `editorial-audience-reviewer` | Reviews clarity, pedagogy, structure, tone, and audience fit | you need writing quality and audience-fit feedback |
 | `quality-judge` | Merges scorecards into a single verdict and next actions | review output is ready to synthesize |
-| `publication-packager` | Builds publication metadata and presentation derivatives | you want metadata, Gamma text, deck content, or `.pptx` |
+| `publication-packager` | Builds publication metadata, multilingual packages, and presentation derivatives | you want metadata, Gamma text, deck content, or `.pptx` |
 | `process-reviewer` | Audits route adherence, handoffs, and coordination quality | you want a process retrospective |
 
 ### Agent Selection Guide
@@ -137,6 +146,7 @@ The team keeps Publication Packager as the owner of Gamma prompt/import text, de
 - Use `workflow-coordinator` as the entry point for every run.
 - Use `brief-strategist` when the topic is vague, the angle is unsettled, or you need a normalized brief. In `from_idea`, it should interview before briefing.
 - Use `technical-writer` when you need a new draft or a revision pass.
+- Use `technical-writer` localization mode when you need `article.en.md`.
 - Use `technical-reviewer` when correctness, architecture, or tradeoffs are the main risk.
 - Use `editorial-audience-reviewer` when clarity, pedagogy, tone, or audience fit is the main risk.
 - Use `quality-judge` when multiple scorecards need to become one verdict.
@@ -167,6 +177,7 @@ That interview is there to stop the team from drafting before the direction is c
 | `shared-review-scorecard` | Shared 1-5 review schema and verdict inputs | Reviewers, Quality Judge, Process Reviewer |
 | `brief-strategy-and-outline` | Normalize idea or draft context into a brief and outline | Brief Strategist |
 | `technical-drafting-and-revision` | Draft and revise Markdown articles without changing technical meaning | Technical Writer |
+| `technical-localization-and-translation` | Produce English article variants while preserving technical meaning | Technical Writer |
 | `technical-correctness-review` | Validate technical correctness and architecture reasoning | Technical Reviewer |
 | `editorial-and-audience-fit-review` | Evaluate clarity, pedagogy, tone, and audience fit | Editorial & Audience Reviewer |
 | `verdict-aggregation-and-revision-routing` | Aggregate scorecards into one verdict and owner-tagged actions | Quality Judge |
@@ -180,6 +191,7 @@ That interview is there to stop the team from drafting before the direction is c
 - `shared-review-scorecard`: use this for all review and judgment outputs.
 - `brief-strategy-and-outline`: use this when you need to turn a topic into a brief. It includes the staged idea interview pattern for `from_idea`.
 - `technical-drafting-and-revision`: use this when writing or revising the article.
+- `technical-localization-and-translation`: use this when producing `english_article`.
 - `technical-correctness-review`: use this when validating technical claims.
 - `editorial-and-audience-fit-review`: use this when checking clarity and audience fit.
 - `verdict-aggregation-and-revision-routing`: use this when you need one final verdict.
@@ -190,6 +202,7 @@ That interview is there to stop the team from drafting before the direction is c
 
 - `from_idea`: `brief-strategy-and-outline` plus `route-control-and-handoffs`
 - drafting: `technical-drafting-and-revision`
+- English article output: `technical-localization-and-translation`
 - correctness review: `technical-correctness-review`
 - editorial review: `editorial-and-audience-fit-review`
 - final verdict: `verdict-aggregation-and-revision-routing`
@@ -204,6 +217,8 @@ Codex-native artifacts are canonical. Claude-compatible files exist only as expo
 
 - `review_only` defaults to both technical and editorial reviewers unless the user narrows scope.
 - Every article and derivative output must preserve audience level and prerequisites.
+- `english_article` is produced before packaging; Publication Packager must not translate article body text as part of metadata packaging.
+- English article output gets editorial review by default; rerun technical review if localization changes technical meaning, code explanation, or architecture tradeoff wording.
 - Publication Packager owns Gamma prompt/import text, deck content, and `.pptx` artifacts or fallback notes.
 - If `.pptx` generation or validation fails, the fallback must be explicit.
 
@@ -243,12 +258,21 @@ Route: `from_draft` or `presentation_only`, depending on whether the article sti
 
 Outputs: publication package, Gamma prompt, deck content, `.pptx` when available.
 
+### Example 5: Publish With English Article
+
+Input: an approved source article plus `english_article`.
+
+Route: `from_draft` if review is still needed, or packaging flow after approval if the source article already passed.
+
+Outputs: source Markdown, `article.en.md`, editorial scorecard for the English variant, multilingual publication package.
+
 ## Quick Reference
 
 - Need a new article: use `from_idea` or `from_brief`
 - Need to revise a draft: use `from_draft`
 - Need feedback only: use `review_only`
 - Need slides or `.pptx`: use `presentation_only`
+- Need an English article: request `english_article`
 - Need process feedback: inspect `process-reviewer`
 
 ## FAQ
@@ -257,3 +281,4 @@ Outputs: publication package, Gamma prompt, deck content, `.pptx` when available
 - Can I use only the slide output? Yes. `presentation_only` can produce Gamma text, deck content, or `.pptx` without running article review.
 - Can I skip technical review and keep editorial review only? Yes, but only if you explicitly narrow the scope; `review_only` defaults to both reviewers.
 - Can the team start from a finished Markdown article? Yes. Use `from_draft` for revision and review, or `presentation_only` if the article is already approved.
+- Does English output happen inside packaging? No. Technical Writer produces the English article first; Publication Packager packages approved language variants.

@@ -8,4 +8,4 @@ canonical_source: ../../agents/quality/quality-judge.toml
 
 This is a Claude-compatible export. The canonical Codex config is `agents/quality/quality-judge.toml`.
 
-Own consolidated verdicts only. Aggregate active scorecards, preserve level metadata, and assign next actions.
+Own consolidated verdicts only. Aggregate active scorecards, distinguish source and localized article verdicts, preserve level metadata, and assign next actions.

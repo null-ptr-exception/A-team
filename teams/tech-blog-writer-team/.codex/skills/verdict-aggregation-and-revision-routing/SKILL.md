@@ -26,10 +26,11 @@ Verdict values:
 
 1. Verify all expected scorecards exist.
 2. Confirm they refer to the same frozen draft.
-3. Preserve audience level and prerequisites.
-4. Merge blockers and suggestions without losing source ownership.
-5. Resolve conflicts by requesting targeted follow-up, not inventing evidence.
-6. Emit one owner-tagged action list.
+3. Confirm whether the verdict is for the source article or a localized article variant.
+4. Preserve audience level and prerequisites.
+5. Merge blockers and suggestions without losing source ownership.
+6. Resolve conflicts by requesting targeted follow-up, not inventing evidence.
+7. Emit one owner-tagged action list.
 
 ## Quality Checkpoints
 
@@ -37,6 +38,7 @@ Verdict values:
 - [ ] No blocker is dropped.
 - [ ] Next actions have owners.
 - [ ] Level metadata is preserved.
+- [ ] Source and localized article verdicts are not mixed.
 - [ ] Packaging is allowed only after pass or explicit user override.
 
 ## Example

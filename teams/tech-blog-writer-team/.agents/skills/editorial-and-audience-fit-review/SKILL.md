@@ -8,6 +8,7 @@ description: Review clarity, pedagogy, structure, tone, audience fit, and restra
 ## Description
 
 Use this skill when evaluating whether the article is clear, useful, scan-friendly, and aligned with developer education or product engineering goals.
+Use it for English article output to evaluate fluency, terminology consistency, and audience fit after localization.
 
 ## Users
 
@@ -24,6 +25,7 @@ Review these dimensions:
 - level fit from a pedagogy perspective
 - tone and terminology
 - product or PR overreach
+- localization fluency and terminology consistency when reviewing English output
 
 ## Application Guide
 
@@ -33,6 +35,7 @@ Review these dimensions:
 4. Keep technical correctness claims out of scope unless they affect clarity.
 5. Provide revision instructions that the writer can apply directly.
 6. Emit the shared scorecard schema.
+7. For English output, verify that the article reads like native technical English while preserving the declared level and reader promise.
 
 ## Quality Checkpoints
 
@@ -40,6 +43,7 @@ Review these dimensions:
 - [ ] PR alignment does not override technical usefulness.
 - [ ] Level fit is evaluated from reader experience.
 - [ ] Blocking issues are publish-stopping editorial issues.
+- [ ] English output is fluent and terminology is consistent when localization was requested.
 
 ## Example
 

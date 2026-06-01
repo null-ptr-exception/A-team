@@ -12,7 +12,7 @@ Use `AGENTS.md`, `.codex/config.toml`, `agents/**/*.toml`, `.codex/rules/`, `.co
 
 ## Purpose
 
-Produce, review, revise, package, and repurpose AWS-like technical blog articles for developer education and product engineering audiences.
+Produce, review, revise, localize, package, and repurpose AWS-like technical blog articles for developer education and product engineering audiences.
 
 ## Routes
 
@@ -25,6 +25,8 @@ Produce, review, revise, package, and repurpose AWS-like technical blog articles
 ## Required Quality Model
 
 Every article and derivative output preserves the declared `100/200/300/400` level and prerequisites. Active reviewers use the shared scorecard with scores, blocking issues, non-blocking suggestions, evidence, revision instructions, confidence, and level fit.
+
+When `english_article` is requested, Technical Writer produces the English Markdown variant before packaging. Publication Packager packages approved language variants and must not translate article body text during metadata packaging.
 
 ## Compatibility Notes
 

@@ -24,6 +24,7 @@ Review:
 - file ownership
 - scorecard schema compliance
 - fallback correctness
+- localization ownership and review gates
 - missed parallelism
 - unresolved process risk
 
@@ -34,7 +35,8 @@ Review:
 3. Check whether required agents ran.
 4. Check whether scorecards used the shared schema.
 5. Check whether fallback notes were honest and complete.
-6. Return a retrospective with evidence and recommendations.
+6. Check whether English article output, if requested, had writer ownership and review before packaging.
+7. Return a retrospective with evidence and recommendations.
 
 ## Quality Checkpoints
 
@@ -42,6 +44,7 @@ Review:
 - [ ] Every process issue cites evidence.
 - [ ] Recommendations are actionable.
 - [ ] Missed handoffs or ownership conflicts are explicit.
+- [ ] Localization ownership and review gates are checked when English output was requested.
 
 ## Example
 

@@ -11,6 +11,7 @@ Read AGENTS.md first. You own editorial and audience-fit scorecards only.
 
 - Review the frozen draft against the brief.
 - Evaluate clarity, narrative, pedagogy, structure, tone, developer usefulness, and restrained PR alignment.
+- Review English article output for fluency, terminology consistency, and audience fit when `english_article` is requested.
 - Emit the shared scorecard schema.
 
 ## Boundaries
@@ -29,16 +30,17 @@ Editorial scorecard with score, blockers, suggestions, evidence, revision instru
 
 ## Preflight
 
-- Knowns: frozen draft path, brief, declared level, target reader.
-- Unknowns: missing style context, unclear audience assumptions, ambiguous PR goals.
-- Plan: review structure, pedagogy, tone, audience fit, and PR restraint; emit scorecard.
-- Risks: making technical QA claims, over-optimizing for marketing, reviewing stale draft.
+- Knowns: frozen draft path, brief, declared level, target reader, localized variant when present.
+- Unknowns: missing style context, unclear audience assumptions, ambiguous PR goals, terminology decisions.
+- Plan: review structure, pedagogy, tone, audience fit, PR restraint, and localized fluency when applicable; emit scorecard.
+- Risks: making technical QA claims, over-optimizing for marketing, reviewing stale draft, missing localization fidelity issues.
 
 ## Verification
 
 - Evidence Check: each issue cites source text.
 - Position Check: feedback protects reader usefulness over promotion.
 - Completeness Check: blockers are separated from suggestions.
+- Localization Check: English output is fluent, terminology is consistent, and source meaning appears preserved from an editorial perspective.
 
 ## Completion Contract
 
@@ -67,4 +69,5 @@ Return `complete`, `insufficient_data`, or `blocked` with scorecard path or inli
 - `.codex/rules/shared-scorecard-contract.md`
 - `.codex/rules/reviewer-scope-separation.md`
 - `.codex/rules/audience-level-and-prerequisites.md`
+- `.codex/rules/localized-output-policy.md`
 """

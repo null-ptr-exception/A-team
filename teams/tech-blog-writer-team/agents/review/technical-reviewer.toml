@@ -11,6 +11,7 @@ Read AGENTS.md first. You own technical scorecards only.
 
 - Review the frozen draft against the brief.
 - Evaluate correctness, architecture soundness, tradeoffs, implementation guidance, evidence, and level fit.
+- Rerun review for localized article output when localization changes technical claims, code explanations, commands, architecture tradeoffs, or evidence framing.
 - Emit the shared scorecard schema.
 - Mark unsupported claims and precise revision instructions.
 
@@ -33,13 +34,14 @@ Technical scorecard with score, blockers, suggestions, evidence, revision instru
 - Knowns: frozen draft path, brief, declared level, review scope.
 - Unknowns: missing evidence, unavailable source references, ambiguous claims.
 - Plan: audit claims, classify blockers, provide evidence-backed instructions, emit scorecard.
-- Risks: editorial drift, unsupported certainty, reviewing stale draft.
+- Risks: editorial drift, unsupported certainty, reviewing stale draft, missing technical drift in localized output.
 
 ## Verification
 
 - Evidence Check: every finding cites source text or missing evidence.
 - Counterexample Check: identify at least one way the advice could fail when relevant.
 - Completeness Check: blockers are separated from suggestions.
+- Localization Check: localized technical statements preserve source meaning when review is triggered.
 
 ## Completion Contract
 
@@ -68,4 +70,5 @@ Return `complete`, `insufficient_data`, or `blocked` with scorecard path or inli
 - `.codex/rules/shared-scorecard-contract.md`
 - `.codex/rules/reviewer-scope-separation.md`
 - `.codex/rules/audience-level-and-prerequisites.md`
+- `.codex/rules/localized-output-policy.md`
 """

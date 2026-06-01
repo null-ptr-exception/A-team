@@ -7,7 +7,7 @@ description: Draft or revise Markdown technical blog articles while preserving t
 
 ## Description
 
-Use this skill when writing a new article or applying Quality Judge revision instructions to an existing draft.
+Use this skill when writing a new article, applying Quality Judge revision instructions to an existing draft, or preparing article Markdown for a later localization stage.
 
 ## Users
 
@@ -23,6 +23,7 @@ The article must preserve:
 - technical claims and evidence status
 - revision instructions
 - Markdown structure
+- localization handoff needs when `english_article` is requested
 
 ## Application Guide
 
@@ -32,6 +33,7 @@ The article must preserve:
 4. Explain architecture tradeoffs when making recommendations.
 5. Apply only owner-tagged revisions assigned to Technical Writer.
 6. Maintain a revision log for changed sections and claim changes.
+7. When `english_article` is requested, preserve terminology notes, source-language phrases that require careful translation, and any claims that must stay word-for-word equivalent.
 
 ## Quality Checkpoints
 
@@ -40,6 +42,7 @@ The article must preserve:
 - [ ] Technical meaning is not changed silently.
 - [ ] Revision log explains substantive changes.
 - [ ] Draft is ready to freeze for review.
+- [ ] Localization handoff notes exist when English output is requested.
 
 ## Example
 

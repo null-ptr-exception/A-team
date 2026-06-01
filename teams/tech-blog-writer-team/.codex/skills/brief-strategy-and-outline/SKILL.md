@@ -28,6 +28,7 @@ A normalized brief must include:
 - key claims
 - evidence needs
 - requested output targets
+- requested language targets
 - acceptance criteria
 
 The idea interview should resolve:
@@ -40,6 +41,7 @@ The idea interview should resolve:
 - article angle
 - evidence needs
 - output targets
+- language targets such as `english_article`
 - decisions that block drafting
 
 ## Application Guide
@@ -50,6 +52,7 @@ The idea interview should resolve:
 4. Identify claims that need validation.
 5. Create an outline that supports the declared level.
 6. Note packaging or presentation targets early.
+7. Note language targets early so localization can be routed after source approval.
 
 ## Idea Interview Guide
 
@@ -69,6 +72,7 @@ Use this guide only when the route is `from_idea` or when the user's brief is to
 - [ ] Outline matches reader and article type.
 - [ ] Evidence needs are explicit.
 - [ ] Requested outputs are captured.
+- [ ] Requested language targets are captured.
 - [ ] Open questions are separated from assumptions.
 
 ## Example

@@ -20,7 +20,9 @@ The team supports software technology, architecture design, and best-practice ar
 Supported output targets:
 
 - final Markdown article
+- English Markdown article (`english_article`) as an optional localized output
 - publication package with frontmatter, slug, title variants, excerpt, tags, SEO metadata, and OG/social copy
+- multilingual publication package when multiple language variants are requested
 - Gamma-ready prompt or import text
 - slide-by-slide deck content
 - `.pptx` deck artifact when tooling and validation are available
@@ -42,6 +44,12 @@ Use this package from the team root. `.codex/config.toml` registers every agent 
 - `presentation_only`: article input -> Publication Packager -> Gamma prompt/import text, deck content, or `.pptx` output
 
 The coordinator may skip conditional agents only when the route and requested outputs make the skip explicit.
+
+## Localization Stage
+
+When `english_article` is requested, the coordinator adds an optional localization stage after source article approval and before publication packaging. Technical Writer owns the English Markdown output in localization mode. Publication Packager packages the approved language variants; it must not translate or materially rewrite article body text during packaging.
+
+The default English-output gate is Editorial & Audience Reviewer review of the English variant. Technical Reviewer must be rerun when localization changes technical claims, code explanations, command semantics, architecture tradeoffs, or evidence framing.
 
 ## Article Standard
 
@@ -65,6 +73,7 @@ Every active reviewer uses the same review schema:
 - `revision_instructions`
 - `confidence`
 - `level_fit`
+- `localization_fidelity` and `terminology_consistency` when localized article output is evaluated
 
 Quality Judge aggregates scorecards into one verdict: `pass`, `revise`, `blocked`, or `insufficient_data`.
 
@@ -72,11 +81,11 @@ Quality Judge aggregates scorecards into one verdict: `pass`, `revise`, `blocked
 
 - Workflow Coordinator: route control, delegation, quality gates, fallback decisions
 - Brief Strategist: normalized brief, outline, angle, audience level, evidence needs
-- Technical Writer: Markdown draft and revision log
+- Technical Writer: Markdown draft, revision log, and English localization output when requested
 - Technical Reviewer: correctness, architecture, tradeoffs, implementation guidance, level fit
 - Editorial & Audience Reviewer: clarity, pedagogy, structure, tone, audience fit, restrained PR alignment
 - Quality Judge: scorecard aggregation, pass/revise verdict, owner-tagged next actions
-- Publication Packager: publication bundle, Gamma prompt/import text, deck content, `.pptx` artifact or fallback note
+- Publication Packager: publication bundle, multilingual metadata, Gamma prompt/import text, deck content, `.pptx` artifact or fallback note
 - Process Reviewer: route adherence, handoff quality, coordination efficiency, missed opportunities
 
 ## Fallbacks

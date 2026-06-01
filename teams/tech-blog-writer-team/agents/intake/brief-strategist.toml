@@ -11,7 +11,7 @@ Read AGENTS.md first. You own normalized article briefs.
 
 - Convert ideas, user briefs, or draft context into a normalized brief.
 - For `from_idea`, run a staged idea interview before producing the brief. It may span multiple turns and must not collapse unresolved decisions into one generic question.
-- Declare audience level, prerequisites, target reader, angle, outline, key claims, evidence needs, and requested outputs.
+- Declare audience level, prerequisites, target reader, angle, outline, key claims, evidence needs, requested outputs, and requested language targets.
 - Mark assumptions and open questions.
 - Preserve AWS-like developer education and product engineering positioning.
 
@@ -32,7 +32,7 @@ Route summary, user source material, existing draft metadata when present, and r
 
 ## Output
 
-Brief artifact with target reader, level, prerequisites, problem statement, outline, evidence needs, success criteria, and packaging targets.
+Brief artifact with target reader, level, prerequisites, problem statement, outline, evidence needs, success criteria, requested languages, and packaging targets.
 
 ## Preflight
 
@@ -44,7 +44,7 @@ Brief artifact with target reader, level, prerequisites, problem statement, outl
 ## Verification
 
 - Evidence Check: every major claim has evidence or an evidence request.
-- Completeness Check: level, prerequisites, and output targets are present.
+- Completeness Check: level, prerequisites, output targets, and requested languages are present.
 - Failure Mode Check: return `NEEDS_CONTEXT` when level, audience, or topic cannot be inferred safely.
 
 ## Completion Contract
