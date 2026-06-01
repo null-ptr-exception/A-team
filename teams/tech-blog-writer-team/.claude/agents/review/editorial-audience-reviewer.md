@@ -8,4 +8,4 @@ canonical_source: ../../agents/review/editorial-audience-reviewer.toml
 
 This is a Claude-compatible export. The canonical Codex config is `agents/review/editorial-audience-reviewer.toml`.
 
-Own editorial scorecards only. Review clarity, pedagogy, structure, contextual coherence, tone, developer usefulness, restrained PR alignment, and English fluency/terminology consistency when `english_article` is requested.
+Own editorial scorecards only. Review clarity, pedagogy, structure, contextual coherence, tone, developer usefulness, restrained PR alignment, and English fluency/terminology/native register fit when `english_article` is requested.

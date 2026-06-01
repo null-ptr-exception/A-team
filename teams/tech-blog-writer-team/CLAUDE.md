@@ -28,6 +28,8 @@ Every article and derivative output preserves the declared `100/200/300/400` lev
 
 When `english_article` is requested, Technical Writer produces the English Markdown variant before packaging. Publication Packager packages approved language variants and must not translate article body text during metadata packaging.
 
+English localization should read like native AWS-like technical English, not literal translation. Editorial review should flag translation smell, register drift, awkward hedging, and source-language idiom transfer, and score `native_register_fit`.
+
 ## Compatibility Notes
 
 Codex agent TOML registry metadata has no exact Claude equivalent. See `.claude/settings.intent.md` and `.codex/docs/format-mapping.md` for mapping details.

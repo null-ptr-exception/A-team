@@ -74,7 +74,7 @@ Every active reviewer uses the same review schema:
 - `confidence`
 - `level_fit`
 - `contextual_coherence` when editorial review is active
-- `localization_fidelity` and `terminology_consistency` when localized article output is evaluated
+- `localization_fidelity`, `terminology_consistency`, and `native_register_fit` when localized article output is evaluated
 
 Quality Judge aggregates scorecards into one verdict: `pass`, `revise`, `blocked`, or `insufficient_data`.
 

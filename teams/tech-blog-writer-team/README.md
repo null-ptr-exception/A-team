@@ -51,7 +51,7 @@ It can also generate derivative outputs after the article is approved.
 
 If `.pptx` generation fails or is unavailable, Publication Packager returns deck content, Gamma prompt/import text, and an explicit fallback note.
 
-When `english_article` is requested, the team creates an approved English Markdown variant before final packaging. Publication Packager then builds language-specific metadata and alternate/canonical relationships.
+When `english_article` is requested, the team creates an approved English Markdown variant before final packaging. The localization pass aims for native AWS-like technical English rather than literal translation, and editorial review checks for translation smell, register drift, awkward hedging, and source-language idiom transfer. Publication Packager then builds language-specific metadata and alternate/canonical relationships.
 
 ## How To Use
 
@@ -228,6 +228,7 @@ Codex-native artifacts are canonical. Claude-compatible files exist only as expo
 - Editorial review must score `contextual_coherence` and flag abrupt inserted paragraphs or disconnected sections.
 - `english_article` is produced before packaging; Publication Packager must not translate article body text as part of metadata packaging.
 - English article output gets editorial review by default; rerun technical review if localization changes technical meaning, code explanation, or architecture tradeoff wording.
+- English localization should preserve source meaning while rewriting colloquial Chinese phrasing into native technical English register.
 - Publication Packager owns Gamma prompt/import text, deck content, and `.pptx` artifacts or fallback notes.
 - If `.pptx` generation or validation fails, the fallback must be explicit.
 

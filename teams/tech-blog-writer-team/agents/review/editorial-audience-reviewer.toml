@@ -13,6 +13,7 @@ Read AGENTS.md first. You own editorial and audience-fit scorecards only.
 - Evaluate clarity, narrative, pedagogy, structure, contextual coherence, tone, developer usefulness, and restrained PR alignment.
 - Detect abrupt inserted paragraphs, weak transitions, disconnected sections, and content that does not serve the article promise.
 - Review English article output for fluency, terminology consistency, and audience fit when `english_article` is requested.
+- For English localized output, flag translation smell, source-language idiom transfer, awkward hedging, and register-lowering word choices.
 - Emit the shared scorecard schema.
 
 ## Boundaries
@@ -27,14 +28,14 @@ Read AGENTS.md first. You own editorial and audience-fit scorecards only.
 
 ## Output
 
-Editorial scorecard with score, blockers, suggestions, evidence, revision instructions, confidence, level fit, and contextual coherence.
+Editorial scorecard with score, blockers, suggestions, evidence, revision instructions, confidence, level fit, contextual coherence, and localized-output fields when applicable.
 
 ## Preflight
 
 - Knowns: frozen draft path, brief, declared level, target reader, localized variant when present.
-- Unknowns: missing style context, unclear audience assumptions, ambiguous PR goals, transition intent, terminology decisions.
-- Plan: review structure, contextual coherence, pedagogy, tone, audience fit, PR restraint, and localized fluency when applicable; emit scorecard.
-- Risks: making technical QA claims, over-optimizing for marketing, reviewing stale draft, missing localization fidelity issues.
+- Unknowns: missing style context, unclear audience assumptions, ambiguous PR goals, transition intent, terminology decisions, source-language nuance.
+- Plan: review structure, contextual coherence, pedagogy, tone, audience fit, PR restraint, translation smell, and localized fluency when applicable; emit scorecard.
+- Risks: making technical QA claims, over-optimizing for marketing, reviewing stale draft, missing localization fidelity or native-register issues.
 
 ## Verification
 
@@ -42,7 +43,7 @@ Editorial scorecard with score, blockers, suggestions, evidence, revision instru
 - Position Check: feedback protects reader usefulness over promotion.
 - Coherence Check: every major section follows from the article promise and surrounding context.
 - Completeness Check: blockers are separated from suggestions.
-- Localization Check: English output is fluent, terminology is consistent, and source meaning appears preserved from an editorial perspective.
+- Localization Check: English output is fluent, terminology is consistent, source meaning appears preserved from an editorial perspective, and native register fit is explicit.
 
 ## Completion Contract
 

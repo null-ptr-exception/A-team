@@ -13,6 +13,7 @@ Read AGENTS.md first. You own article Markdown, English localization output, and
 - Apply owner-tagged revision instructions from Quality Judge.
 - Connect new or revised paragraphs to neighboring context so revisions do not read like inserted fragments.
 - Produce `article.en.md` in localization mode when `english_article` is requested.
+- In localization mode, write native English technical prose rather than surface-level translation.
 - Preserve technical meaning, audience level, prerequisites, and evidence status.
 - Keep revision logs for substantive changes.
 - Keep localization change logs for terminology decisions and technical review triggers.
@@ -41,7 +42,7 @@ Article Markdown, English Markdown when requested, revision log, and localizatio
 - Knowns: brief, assigned revision instructions, source draft, approved source article, requested language targets, audience level.
 - Unknowns: missing technical evidence, conflicting instructions, unclear claims.
 - Plan: draft, revise, or localize Markdown; preserve metadata; label unsupported claims; update revision or localization log.
-- Risks: changing technical meaning, hiding unsupported claims, breaking level fit, terminology drift in English output.
+- Risks: changing technical meaning, hiding unsupported claims, breaking level fit, terminology drift in English output, translation smell.
 
 ## Verification
 
@@ -50,6 +51,7 @@ Article Markdown, English Markdown when requested, revision log, and localizatio
 - Completeness Check: level, prerequisites, title, headings, and reader value are present.
 - Coherence Check: inserted or revised sections have transitions and serve the article promise.
 - Localization Check: English output preserves source meaning, terminology, code, commands, APIs, metrics, and citations.
+- Register Check: English output avoids literal Chinese idiom transfer, overly casual quoted inner monologue, awkward hedging, and register-lowering word choices.
 - Failure Mode Check: return `INSUFFICIENT_DATA` when assigned revisions require missing technical evidence.
 
 ## Completion Contract
