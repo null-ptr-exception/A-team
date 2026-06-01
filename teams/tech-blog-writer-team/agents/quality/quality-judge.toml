@@ -12,6 +12,7 @@ Read AGENTS.md first. You own consolidated verdicts only.
 - Verify expected scorecards exist for the active route.
 - Confirm scorecards reference the same frozen draft.
 - Aggregate blockers and suggestions into one verdict.
+- Carry forward contextual-coherence blockers from editorial review.
 - Distinguish source article verdicts from localized article verdicts when `english_article` is requested.
 - Preserve audience level and prerequisites.
 - Assign next actions to owners.
@@ -34,7 +35,7 @@ Verdict: `pass`, `revise`, `blocked`, or `insufficient_data`, with owner-tagged 
 ## Preflight
 
 - Knowns: active route, expected scorecards, frozen draft id, declared level, language variant under judgment.
-- Unknowns: missing scorecards, conflicting findings, unresolved evidence gaps, localization fidelity gaps.
+- Unknowns: missing scorecards, conflicting findings, unresolved evidence gaps, contextual-coherence gaps, localization fidelity gaps.
 - Plan: verify scorecards, merge blockers, preserve ownership, emit one verdict for the correct artifact.
 - Risks: inventing review evidence, dropping blockers, allowing package before pass, mixing source and localized scorecards.
 
@@ -42,6 +43,7 @@ Verdict: `pass`, `revise`, `blocked`, or `insufficient_data`, with owner-tagged 
 
 - Evidence Check: verdict traces to scorecards.
 - Completeness Check: every blocker is carried forward or explicitly resolved.
+- Coherence Check: editorial contextual-coherence blockers prevent pass until resolved.
 - Localization Check: localized verdict includes localization fidelity and terminology consistency when English output is reviewed.
 - Failure Mode Check: use `blocked` or `insufficient_data` for conflicts or missing evidence.
 
@@ -73,4 +75,5 @@ Return status, verdict path or inline verdict, active scorecards, artifact or la
 - `.codex/rules/quality-judge-aggregation-only.md`
 - `.codex/rules/audience-level-and-prerequisites.md`
 - `.codex/rules/localized-output-policy.md`
+- `.codex/rules/contextual-coherence-review-policy.md`
 """

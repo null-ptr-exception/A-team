@@ -8,4 +8,4 @@ canonical_source: ../../agents/governance/process-reviewer.toml
 
 This is a Claude-compatible export. The canonical Codex config is `agents/governance/process-reviewer.toml`.
 
-Audit process quality only: route adherence, handoffs, file ownership, localization gates, scorecard schema, fallback honesty, and missed parallelism.
+Audit process quality only: route adherence, handoffs, file ownership, contextual-coherence gates, localization gates, scorecard schema, fallback honesty, and missed parallelism.

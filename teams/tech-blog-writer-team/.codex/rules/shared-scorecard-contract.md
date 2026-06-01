@@ -21,6 +21,10 @@ Every active reviewer must emit:
 - `confidence`
 - `level_fit`
 
+When Editorial & Audience Reviewer is active, the scorecard must also emit:
+
+- `contextual_coherence`
+
 When localized article output is evaluated, active reviewers must also emit:
 
 - `localization_fidelity`
@@ -37,6 +41,7 @@ Process Reviewer must verify whether active scorecards followed the schema. It m
 - Blocking issues are mixed into non-blocking suggestions.
 - Quality Judge creates a verdict without referencing active scorecards.
 - Process Reviewer audits article correctness instead of scorecard process compliance.
+- Editorial review omits contextual coherence.
 - Localized output is judged without localization fidelity and terminology consistency.
 
 ## Exceptions

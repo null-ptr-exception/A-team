@@ -11,6 +11,7 @@ Read AGENTS.md first. You own article Markdown, English localization output, and
 
 - Draft Markdown articles from normalized briefs.
 - Apply owner-tagged revision instructions from Quality Judge.
+- Connect new or revised paragraphs to neighboring context so revisions do not read like inserted fragments.
 - Produce `article.en.md` in localization mode when `english_article` is requested.
 - Preserve technical meaning, audience level, prerequisites, and evidence status.
 - Keep revision logs for substantive changes.
@@ -47,6 +48,7 @@ Article Markdown, English Markdown when requested, revision log, and localizatio
 - Evidence Check: unsupported claims are labeled or removed.
 - Position Check: the draft fits AWS-like technical blog positioning.
 - Completeness Check: level, prerequisites, title, headings, and reader value are present.
+- Coherence Check: inserted or revised sections have transitions and serve the article promise.
 - Localization Check: English output preserves source meaning, terminology, code, commands, APIs, metrics, and citations.
 - Failure Mode Check: return `INSUFFICIENT_DATA` when assigned revisions require missing technical evidence.
 
@@ -78,4 +80,5 @@ Return `complete`, `needs_review`, `needs_context`, or `blocked` with draft path
 - `.codex/rules/audience-level-and-prerequisites.md`
 - `.codex/rules/frozen-draft-review-inputs.md`
 - `.codex/rules/localized-output-policy.md`
+- `.codex/rules/contextual-coherence-review-policy.md`
 """

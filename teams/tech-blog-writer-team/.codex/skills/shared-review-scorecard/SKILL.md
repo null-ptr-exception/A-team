@@ -28,6 +28,7 @@ Required schema:
 - `revision_instructions`
 - `confidence`
 - `level_fit`
+- `contextual_coherence` when editorial review is active
 - `localization_fidelity` when reviewing localized article output
 - `terminology_consistency` when reviewing localized article output
 
@@ -47,7 +48,8 @@ Score meanings:
 4. State confidence and why.
 5. Judge fit against the declared audience level.
 6. Return `insufficient_data` when evidence is missing.
-7. For English article output, judge whether the localized draft preserves source meaning and uses consistent technical terminology.
+7. For editorial review, judge whether paragraphs and sections connect to the surrounding context and article promise.
+8. For English article output, judge whether the localized draft preserves source meaning and uses consistent technical terminology.
 
 ## Quality Checkpoints
 
@@ -55,6 +57,7 @@ Score meanings:
 - [ ] Blockers are actionable.
 - [ ] Suggestions are not required for pass.
 - [ ] Level fit is explicit.
+- [ ] Contextual coherence is explicit when editorial review is active.
 - [ ] Localization fidelity and terminology consistency are explicit when localized output is reviewed.
 - [ ] Verdicts are traceable to scorecards.
 

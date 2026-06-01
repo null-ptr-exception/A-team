@@ -73,6 +73,7 @@ Every active reviewer uses the same review schema:
 - `revision_instructions`
 - `confidence`
 - `level_fit`
+- `contextual_coherence` when editorial review is active
 - `localization_fidelity` and `terminology_consistency` when localized article output is evaluated
 
 Quality Judge aggregates scorecards into one verdict: `pass`, `revise`, `blocked`, or `insufficient_data`.
@@ -83,7 +84,7 @@ Quality Judge aggregates scorecards into one verdict: `pass`, `revise`, `blocked
 - Brief Strategist: normalized brief, outline, angle, audience level, evidence needs
 - Technical Writer: Markdown draft, revision log, and English localization output when requested
 - Technical Reviewer: correctness, architecture, tradeoffs, implementation guidance, level fit
-- Editorial & Audience Reviewer: clarity, pedagogy, structure, tone, audience fit, restrained PR alignment
+- Editorial & Audience Reviewer: clarity, pedagogy, structure, contextual coherence, tone, audience fit, restrained PR alignment
 - Quality Judge: scorecard aggregation, pass/revise verdict, owner-tagged next actions
 - Publication Packager: publication bundle, multilingual metadata, Gamma prompt/import text, deck content, `.pptx` artifact or fallback note
 - Process Reviewer: route adherence, handoff quality, coordination efficiency, missed opportunities

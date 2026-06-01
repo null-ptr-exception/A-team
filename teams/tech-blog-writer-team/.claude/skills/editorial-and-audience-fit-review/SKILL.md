@@ -19,6 +19,8 @@ Use it for English article output to evaluate fluency, terminology consistency, 
 Review these dimensions:
 
 - structure and narrative flow
+- contextual coherence across paragraphs and sections
+- transition quality
 - title and headings
 - reader usefulness
 - prerequisite clarity
@@ -31,15 +33,19 @@ Review these dimensions:
 
 1. Review the frozen draft against the brief.
 2. Check whether the article teaches the intended reader effectively.
-3. Flag vague, promotional, or unsupported phrasing.
-4. Keep technical correctness claims out of scope unless they affect clarity.
-5. Provide revision instructions that the writer can apply directly.
-6. Emit the shared scorecard schema.
-7. For English output, verify that the article reads like native technical English while preserving the declared level and reader promise.
+3. Trace each section back to the article promise and the previous section.
+4. Flag paragraphs, examples, caveats, or product mentions that appear without setup or transition.
+5. Flag vague, promotional, or unsupported phrasing.
+6. Keep technical correctness claims out of scope unless they affect clarity.
+7. Provide revision instructions that the writer can apply directly.
+8. Emit the shared scorecard schema, including `contextual_coherence`.
+9. For English output, verify that the article reads like native technical English while preserving the declared level and reader promise.
 
 ## Quality Checkpoints
 
 - [ ] Feedback is about clarity, audience, structure, or tone.
+- [ ] Contextual coherence is scored explicitly.
+- [ ] No section or paragraph appears abruptly inserted.
 - [ ] PR alignment does not override technical usefulness.
 - [ ] Level fit is evaluated from reader experience.
 - [ ] Blocking issues are publish-stopping editorial issues.

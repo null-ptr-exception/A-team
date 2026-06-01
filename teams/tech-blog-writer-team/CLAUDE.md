@@ -24,7 +24,7 @@ Produce, review, revise, localize, package, and repurpose AWS-like technical blo
 
 ## Required Quality Model
 
-Every article and derivative output preserves the declared `100/200/300/400` level and prerequisites. Active reviewers use the shared scorecard with scores, blocking issues, non-blocking suggestions, evidence, revision instructions, confidence, and level fit.
+Every article and derivative output preserves the declared `100/200/300/400` level and prerequisites. Active reviewers use the shared scorecard with scores, blocking issues, non-blocking suggestions, evidence, revision instructions, confidence, level fit, and contextual coherence when editorial review is active.
 
 When `english_article` is requested, Technical Writer produces the English Markdown variant before packaging. Publication Packager packages approved language variants and must not translate article body text during metadata packaging.
 

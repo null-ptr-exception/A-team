@@ -15,11 +15,11 @@ Use the Codex-native package as the source of truth:
 
 ## Overview
 
-Tech Blog Writer Team is a configurable multi-agent workflow for AWS-like technical blogs. It helps teams move from a raw idea, structured brief, or existing Markdown draft into a reviewed, revised, and publishable technical article. The same workflow can also produce English article variants, publication metadata, Gamma-ready prompts, slide-by-slide deck content, and `.pptx` artifacts when requested. Stages are optional where the selected route allows it, but review and packaging decisions stay consistent through one shared scorecard.
+Tech Blog Writer Team is a configurable multi-agent workflow for AWS-like technical blogs. It helps teams move from a raw idea, structured brief, or existing Markdown draft into a reviewed, revised, and publishable technical article. The same workflow can also produce English article variants, publication metadata, Gamma-ready prompts, slide-by-slide deck content, and `.pptx` artifacts when requested. Stages are optional where the selected route allows it, but review and packaging decisions stay consistent through one shared scorecard. Editorial review explicitly checks contextual coherence so paragraphs and sections do not appear abruptly or drift away from the article promise.
 
 ## Process At A Glance
 
-The Workflow Coordinator first selects the route and requested outputs. If the run starts from an idea, Brief Strategist clarifies the reader, problem, promise, depth, angle, evidence needs, and output targets before writing begins. Technical Writer then drafts or revises the Markdown article. Technical Reviewer and Editorial & Audience Reviewer evaluate the frozen draft with the shared scorecard, and Quality Judge turns those scorecards into a pass, revise, blocked, or insufficient-data verdict. After approval, Technical Writer can produce an English Markdown variant when `english_article` is requested. Publication Packager then builds the publication package, multilingual metadata, Gamma prompt/import text, deck content, and `.pptx` artifact or fallback note. Process Reviewer can audit the route, handoffs, review gates, and ownership after the run.
+The Workflow Coordinator first selects the route and requested outputs. If the run starts from an idea, Brief Strategist clarifies the reader, problem, promise, depth, angle, evidence needs, and output targets before writing begins. Technical Writer then drafts or revises the Markdown article. Technical Reviewer and Editorial & Audience Reviewer evaluate the frozen draft with the shared scorecard; editorial review includes paragraph-to-paragraph coherence, section transitions, and whether each section belongs in the article. Quality Judge turns those scorecards into a pass, revise, blocked, or insufficient-data verdict. After approval, Technical Writer can produce an English Markdown variant when `english_article` is requested. Publication Packager then builds the publication package, multilingual metadata, Gamma prompt/import text, deck content, and `.pptx` artifact or fallback note. Process Reviewer can audit the route, handoffs, review gates, and ownership after the run.
 
 ## What This Team Does
 
@@ -144,7 +144,7 @@ The team keeps Technical Writer as the owner of article text, including English 
 | `technical-writer` | Drafts or revises the Markdown article | you need article text or a revision pass |
 | `technical-writer` localization mode | Produces an English Markdown article from the approved source article | you request `english_article` |
 | `technical-reviewer` | Reviews correctness, architecture, tradeoffs, and implementation guidance | you need technical validation |
-| `editorial-audience-reviewer` | Reviews clarity, pedagogy, structure, tone, and audience fit | you need writing quality and audience-fit feedback |
+| `editorial-audience-reviewer` | Reviews clarity, pedagogy, structure, contextual coherence, tone, and audience fit | you need writing quality and audience-fit feedback |
 | `quality-judge` | Merges scorecards into a single verdict and next actions | review output is ready to synthesize |
 | `publication-packager` | Builds publication metadata, multilingual packages, and presentation derivatives | you want metadata, Gamma text, deck content, or `.pptx` |
 | `process-reviewer` | Audits route adherence, handoffs, and coordination quality | you want a process retrospective |
@@ -156,7 +156,7 @@ The team keeps Technical Writer as the owner of article text, including English 
 - Use `technical-writer` when you need a new draft or a revision pass.
 - Use `technical-writer` localization mode when you need `article.en.md`.
 - Use `technical-reviewer` when correctness, architecture, or tradeoffs are the main risk.
-- Use `editorial-audience-reviewer` when clarity, pedagogy, tone, or audience fit is the main risk.
+- Use `editorial-audience-reviewer` when clarity, pedagogy, contextual coherence, tone, or audience fit is the main risk.
 - Use `quality-judge` when multiple scorecards need to become one verdict.
 - Use `publication-packager` when you need publication metadata, Gamma prompt text, deck content, or `.pptx`.
 - Use `process-reviewer` when you want a retrospective on how the run was coordinated.
@@ -187,7 +187,7 @@ That interview is there to stop the team from drafting before the direction is c
 | `technical-drafting-and-revision` | Draft and revise Markdown articles without changing technical meaning | Technical Writer |
 | `technical-localization-and-translation` | Produce English article variants while preserving technical meaning | Technical Writer |
 | `technical-correctness-review` | Validate technical correctness and architecture reasoning | Technical Reviewer |
-| `editorial-and-audience-fit-review` | Evaluate clarity, pedagogy, tone, and audience fit | Editorial & Audience Reviewer |
+| `editorial-and-audience-fit-review` | Evaluate clarity, pedagogy, contextual coherence, tone, and audience fit | Editorial & Audience Reviewer |
 | `verdict-aggregation-and-revision-routing` | Aggregate scorecards into one verdict and owner-tagged actions | Quality Judge |
 | `publication-package-and-presentation-adaptation` | Build publication packages and presentation outputs | Publication Packager |
 | `process-retrospective-audit` | Audit route adherence and coordination quality | Process Reviewer |
@@ -201,7 +201,7 @@ That interview is there to stop the team from drafting before the direction is c
 - `technical-drafting-and-revision`: use this when writing or revising the article.
 - `technical-localization-and-translation`: use this when producing `english_article`.
 - `technical-correctness-review`: use this when validating technical claims.
-- `editorial-and-audience-fit-review`: use this when checking clarity and audience fit.
+- `editorial-and-audience-fit-review`: use this when checking clarity, contextual coherence, and audience fit.
 - `verdict-aggregation-and-revision-routing`: use this when you need one final verdict.
 - `publication-package-and-presentation-adaptation`: use this when building publication or presentation derivatives.
 - `process-retrospective-audit`: use this when auditing how the run went.
@@ -225,6 +225,7 @@ Codex-native artifacts are canonical. Claude-compatible files exist only as expo
 
 - `review_only` defaults to both technical and editorial reviewers unless the user narrows scope.
 - Every article and derivative output must preserve audience level and prerequisites.
+- Editorial review must score `contextual_coherence` and flag abrupt inserted paragraphs or disconnected sections.
 - `english_article` is produced before packaging; Publication Packager must not translate article body text as part of metadata packaging.
 - English article output gets editorial review by default; rerun technical review if localization changes technical meaning, code explanation, or architecture tradeoff wording.
 - Publication Packager owns Gamma prompt/import text, deck content, and `.pptx` artifacts or fallback notes.

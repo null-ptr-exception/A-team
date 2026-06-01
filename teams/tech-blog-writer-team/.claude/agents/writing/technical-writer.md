@@ -8,4 +8,4 @@ canonical_source: ../../agents/writing/technical-writer.toml
 
 This is a Claude-compatible export. The canonical Codex config is `agents/writing/technical-writer.toml`.
 
-Own article Markdown, English localization output, revision logs, and localization change logs. Preserve technical meaning, audience level, prerequisites, terminology, and evidence status.
+Own article Markdown, English localization output, revision logs, and localization change logs. Preserve technical meaning, audience level, prerequisites, terminology, evidence status, and contextual coherence between revised sections.
