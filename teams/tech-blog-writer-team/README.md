@@ -13,6 +13,14 @@ Use the Codex-native package as the source of truth:
 
 `CLAUDE.md` and `.claude/` are compatibility exports for dual-format delivery. They are not the canonical runtime surface.
 
+## Overview
+
+Tech Blog Writer Team is a configurable multi-agent workflow for AWS-like technical blogs. It helps teams move from a raw idea, structured brief, or existing Markdown draft into a reviewed, revised, and publishable technical article. The same workflow can also produce English article variants, publication metadata, Gamma-ready prompts, slide-by-slide deck content, and `.pptx` artifacts when requested. Stages are optional where the selected route allows it, but review and packaging decisions stay consistent through one shared scorecard.
+
+## Process At A Glance
+
+The Workflow Coordinator first selects the route and requested outputs. If the run starts from an idea, Brief Strategist clarifies the reader, problem, promise, depth, angle, evidence needs, and output targets before writing begins. Technical Writer then drafts or revises the Markdown article. Technical Reviewer and Editorial & Audience Reviewer evaluate the frozen draft with the shared scorecard, and Quality Judge turns those scorecards into a pass, revise, blocked, or insufficient-data verdict. After approval, Technical Writer can produce an English Markdown variant when `english_article` is requested. Publication Packager then builds the publication package, multilingual metadata, Gamma prompt/import text, deck content, and `.pptx` artifact or fallback note. Process Reviewer can audit the route, handoffs, review gates, and ownership after the run.
+
 ## What This Team Does
 
 The team supports software technology, architecture design, and best-practice articles. It can start from:
