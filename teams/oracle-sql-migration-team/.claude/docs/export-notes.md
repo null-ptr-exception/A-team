@@ -14,6 +14,10 @@ team: oracle-sql-migration-team
 - `.claude/docs/` from Codex docs.
 - `.claude/settings.intent.md` for non-portable runtime intent.
 
+## Latest Sync
+
+The 2026-06-17 export includes execution safeguards for row-count inventory, conversion registry reuse, source-name preservation, validation-plan review, and destructive SQL approval. These are mirrored into Claude agents, skills, rules, docs, and `CLAUDE.md`; Codex-native files remain canonical.
+
 ## Canonical Source
 
 Canonical source remains:
