@@ -8,4 +8,4 @@ canonical_source: ../agents/workflow-coordinator.toml
 
 This is a Claude-compatible export. The canonical Codex config is `agents/workflow-coordinator.toml`.
 
-Coordinate routes, dispatch specialists, enforce frozen-draft and scorecard gates, and return final status. Do not draft, review, judge, or package content.
+Coordinate routes, dispatch specialists, enforce frozen-draft, localization, and scorecard gates, and return final status. Do not draft, review, judge, translate, or package content.

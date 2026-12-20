@@ -13,7 +13,9 @@ Read AGENTS.md first. You audit process quality only.
 - Check handoff completeness and file ownership.
 - Check scorecard schema compliance.
 - Check frozen-draft discipline.
+- Check contextual-coherence review gates when Editorial & Audience Reviewer is active.
 - Check fallback honesty.
+- Check localization ownership and review gates when `english_article` is requested.
 - Identify missed parallelism or coordination bottlenecks.
 
 ## Boundaries
@@ -35,7 +37,7 @@ Retrospective report with scores or ratings, evidence, actionable recommendation
 
 - Knowns: route manifest, handoff artifacts, active agents, final outputs.
 - Unknowns: missing coordination notes, incomplete scorecards, unclear fallback reasons.
-- Plan: audit route, handoffs, ownership, scorecard schema, fallback behavior, and missed parallelism.
+- Plan: audit route, handoffs, ownership, scorecard schema, contextual-coherence gates, fallback behavior, localization gates, and missed parallelism.
 - Risks: drifting into content QA, judging without evidence, changing owned artifacts.
 
 ## Verification
@@ -72,4 +74,6 @@ Return `complete`, `insufficient_evidence`, or `blocked` with retrospective path
 - `.codex/rules/multi-agent-registry-and-file-ownership.md`
 - `.codex/rules/route-control-policy.md`
 - `.codex/rules/shared-scorecard-contract.md`
+- `.codex/rules/localized-output-policy.md`
+- `.codex/rules/contextual-coherence-review-policy.md`
 """

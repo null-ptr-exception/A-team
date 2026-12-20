@@ -9,7 +9,7 @@ description: Convert an idea, brief, or draft context into a normalized technica
 
 Use this skill before drafting or when an existing draft lacks clear audience, level, angle, or evidence needs.
 
-For `from_idea`, use a short multi-round interview before writing the brief. The interview should stress-test the idea, resolve dependent decisions one at a time, and converge on a direction before drafting starts.
+For `from_idea`, use a staged interview before writing the brief. The interview should stress-test the idea, resolve dependent decisions one at a time, and converge on a direction before drafting starts. It may span multiple turns, but it should not pretend a decision is resolved if it is still open.
 
 ## Users
 
@@ -28,6 +28,7 @@ A normalized brief must include:
 - key claims
 - evidence needs
 - requested output targets
+- requested language targets
 - acceptance criteria
 
 The idea interview should resolve:
@@ -40,6 +41,7 @@ The idea interview should resolve:
 - article angle
 - evidence needs
 - output targets
+- language targets such as `english_article`
 - decisions that block drafting
 
 ## Application Guide
@@ -50,6 +52,7 @@ The idea interview should resolve:
 4. Identify claims that need validation.
 5. Create an outline that supports the declared level.
 6. Note packaging or presentation targets early.
+7. Note language targets early so localization can be routed after source approval.
 
 ## Idea Interview Guide
 
@@ -61,6 +64,7 @@ Use this guide only when the route is `from_idea` or when the user's brief is to
 4. If a question can be answered by reading existing project context, inspect that context instead of asking.
 5. Stop interviewing when the remaining uncertainty no longer blocks a useful brief.
 6. Summarize the confirmed direction before producing the normalized brief.
+7. Do not compress the interview into a single generic question when multiple unresolved decisions remain.
 
 ## Quality Checkpoints
 
@@ -68,6 +72,7 @@ Use this guide only when the route is `from_idea` or when the user's brief is to
 - [ ] Outline matches reader and article type.
 - [ ] Evidence needs are explicit.
 - [ ] Requested outputs are captured.
+- [ ] Requested language targets are captured.
 - [ ] Open questions are separated from assumptions.
 
 ## Example

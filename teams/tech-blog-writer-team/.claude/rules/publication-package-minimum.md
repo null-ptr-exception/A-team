@@ -22,6 +22,8 @@ A publication package is complete only when it includes:
 - SEO metadata
 - OG/social copy
 
+When multiple language variants are requested, each approved language variant must have its own publication metadata set. A multilingual package must also include language codes and source/alternate relationships such as `translation_of`, `canonical_url`, and alternate language URLs when known.
+
 Publication Packager must mark omitted optional derivative outputs separately from missing required publication package fields.
 
 ## Violation Determination
@@ -29,6 +31,7 @@ Publication Packager must mark omitted optional derivative outputs separately fr
 - Any required publication package field is missing.
 - Derivative presentation output is used to mask an incomplete publication package.
 - Metadata contradicts the approved article.
+- Multilingual metadata mixes language variants or omits required source/alternate relationships.
 
 ## Exceptions
 

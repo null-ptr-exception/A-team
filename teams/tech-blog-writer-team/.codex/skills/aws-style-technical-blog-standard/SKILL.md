@@ -28,6 +28,7 @@ Every article should identify:
 - practical outcome
 - architecture decisions and tradeoffs when relevant
 - evidence needed for claims
+- language variant when localized output is requested
 
 ## Application Guide
 
@@ -37,6 +38,7 @@ Every article should identify:
 4. Separate proven claims from assumptions.
 5. Use direct technical prose and avoid promotional overreach.
 6. Preserve level metadata in metadata, scorecards, verdicts, and decks.
+7. For English article variants, prefer fluent AWS-like English while preserving approved technical meaning.
 
 ## Quality Checkpoints
 
@@ -45,6 +47,7 @@ Every article should identify:
 - [ ] Technical claims have evidence or evidence requests.
 - [ ] Tradeoffs are named when architecture guidance is given.
 - [ ] Product or PR language does not overwhelm technical usefulness.
+- [ ] Localized variants preserve the same reader promise and technical stance.
 
 ## Example
 

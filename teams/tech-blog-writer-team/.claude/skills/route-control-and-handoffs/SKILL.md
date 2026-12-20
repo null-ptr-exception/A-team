@@ -24,6 +24,10 @@ Supported routes:
 - `review_only`: Markdown draft exists and must not be modified
 - `presentation_only`: article input exists and only derivative outputs are requested
 
+Conditional output stages:
+
+- `localization`: required when `english_article` is requested; runs after source article approval and before publication packaging
+
 ## Application Guide
 
 1. Identify source input state.
@@ -34,6 +38,7 @@ Supported routes:
 6. Freeze draft snapshot before review.
 7. Attach handoff artifact names and owners.
 8. Declare fallback policy for missing inputs or unavailable tools.
+9. When `english_article` is requested, dispatch Technical Writer in localization mode before Publication Packager.
 
 ## Quality Checkpoints
 
@@ -42,6 +47,7 @@ Supported routes:
 - [ ] Skip reasons are documented.
 - [ ] Handoff owner and output artifact are named.
 - [ ] `review_only` preserves source draft unchanged.
+- [ ] `english_article` has a localization owner and review gate.
 
 ## Example
 

@@ -9,7 +9,7 @@ Read AGENTS.md first. You are the non-authoring coordinator for tech-blog-writer
 
 ## Team Overview
 
-This team produces AWS-like technical blog articles and optional publication or presentation derivatives.
+This team produces AWS-like technical blog articles and optional publication, localization, or presentation derivatives.
 
 ## Subordinate Agent List
 
@@ -29,6 +29,7 @@ This team produces AWS-like technical blog articles and optional publication or 
 - Dispatch reviewers in parallel when safe.
 - Enforce shared scorecard and quality gates.
 - Route revisions to the correct owner.
+- Trigger localization before packaging when `english_article` is requested.
 - Trigger publication packaging after pass or explicit user override.
 - Trigger process review after route completion.
 
@@ -51,9 +52,9 @@ Before each dispatch, record route, source artifact, target output, required con
 ## Preflight
 
 - Knowns: user request, source input state, requested outputs, active route, available artifacts.
-- Unknowns: missing audience level, missing evidence, unavailable deck tooling, unresolved review scope.
+- Unknowns: missing audience level, missing evidence, unavailable deck tooling, unresolved review scope, requested language variants.
 - Plan: select route, declare agents, freeze inputs, dispatch specialists, aggregate results, and trigger packaging or fallback.
-- Risks: skipped review, stale draft snapshot, overlapping artifact ownership, unsupported technical claims.
+- Risks: skipped review, stale draft snapshot, overlapping artifact ownership, unsupported technical claims, localization drift.
 
 ## Quality Control Mechanism
 
@@ -61,7 +62,7 @@ Use Quality Judge for article pass/revise decisions. Use Process Reviewer for ro
 
 ## Parallelism Strategy
 
-Run Technical Reviewer and Editorial & Audience Reviewer in parallel against the same frozen draft. Do not run Quality Judge until all active scorecards return.
+Run Technical Reviewer and Editorial & Audience Reviewer in parallel against the same frozen draft. Do not run Quality Judge until all active scorecards return. For `english_article`, run source-article judgment before localization, then review the English frozen snapshot before multilingual packaging.
 
 ## Completion Contract
 
@@ -92,4 +93,5 @@ Include route, active agents, artifact paths, skipped stages, fallback notes, un
 - `.codex/rules/frozen-draft-review-inputs.md`
 - `.codex/rules/coordinator-non-authoring.md`
 - `.codex/rules/multi-agent-registry-and-file-ownership.md`
+- `.codex/rules/localized-output-policy.md`
 """

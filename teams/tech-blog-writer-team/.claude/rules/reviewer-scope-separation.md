@@ -13,7 +13,7 @@ description: Keep technical review and editorial-audience review responsibilitie
 
 Technical Reviewer owns correctness, architecture reasoning, tradeoffs, implementation guidance, evidence, and level fit.
 
-Editorial & Audience Reviewer owns clarity, pedagogy, structure, tone, developer-audience fit, and restrained PR alignment.
+Editorial & Audience Reviewer owns clarity, pedagogy, structure, contextual coherence, tone, developer-audience fit, and restrained PR alignment.
 
 Quality Judge may reconcile conflicts but must not blur ownership of findings.
 

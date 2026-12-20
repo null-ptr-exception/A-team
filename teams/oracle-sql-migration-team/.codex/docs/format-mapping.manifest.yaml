@@ -31,6 +31,14 @@ artifacts:
     relation_shape: mostly-portable
     transform_mode: strip-or-add-runtime-frontmatter
     sidecar_required: false
+  - id: execution-safeguard-skill
+    canonical_path: .codex/skills/migration-execution-safeguards/SKILL.md
+    compatible_path: .claude/skills/migration-execution-safeguards/SKILL.md
+    export_status: generated
+    directionality: codex-to-claude
+    relation_shape: mostly-portable
+    transform_mode: direct-copy
+    sidecar_required: false
   - id: rules
     canonical_path: .codex/rules/*.md
     compatible_path: .claude/rules/*.md
@@ -38,6 +46,14 @@ artifacts:
     directionality: codex-to-claude
     relation_shape: instruction-adaptation
     transform_mode: manual
+    sidecar_required: true
+  - id: execution-safety-rule
+    canonical_path: .codex/rules/execution-safety-gates.md
+    compatible_path: .claude/rules/execution-safety-gates.md
+    export_status: generated
+    directionality: codex-to-claude
+    relation_shape: instruction-adaptation
+    transform_mode: direct-copy
     sidecar_required: true
   - id: docs
     canonical_path: .codex/docs/*.md

@@ -21,7 +21,18 @@ Every active reviewer must emit:
 - `confidence`
 - `level_fit`
 
+When Editorial & Audience Reviewer is active, the scorecard must also emit:
+
+- `contextual_coherence`
+
+When localized article output is evaluated, active reviewers must also emit:
+
+- `localization_fidelity`
+- `terminology_consistency`
+- `native_register_fit` for English localized output
+
 Quality Judge must aggregate active scorecards into a single verdict: `pass`, `revise`, `blocked`, or `insufficient_data`.
+For localized article output, Quality Judge must identify whether the verdict applies to the source article, the localized article, or both.
 
 Process Reviewer must verify whether active scorecards followed the schema. It must not perform content QA while doing this audit.
 
@@ -31,6 +42,9 @@ Process Reviewer must verify whether active scorecards followed the schema. It m
 - Blocking issues are mixed into non-blocking suggestions.
 - Quality Judge creates a verdict without referencing active scorecards.
 - Process Reviewer audits article correctness instead of scorecard process compliance.
+- Editorial review omits contextual coherence.
+- Localized output is judged without localization fidelity and terminology consistency.
+- English localized output is judged without native register fit.
 
 ## Exceptions
 

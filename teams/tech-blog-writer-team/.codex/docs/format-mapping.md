@@ -57,6 +57,7 @@ Claude-compatible export artifacts are generated under:
 - Codex agent TOML runtime keys have no exact Claude Markdown equivalent.
 - `review_only` default dual-review behavior must remain explicit during export.
 - Publication Packager ownership of Gamma prompt/import text, deck content, and `.pptx` must remain rule-backed.
+- English article output is a writer-owned localization stage; Claude export must not collapse it into publication packaging.
 - The `slides` skill is a Codex runtime skill; Claude export should describe the intent and fallback behavior.
 - `.pptx` fallback policy must not be weakened into optional prose.
 
